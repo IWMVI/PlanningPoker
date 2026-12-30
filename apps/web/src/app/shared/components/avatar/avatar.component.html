@@ -1,0 +1,12 @@
+<div
+  class="avatar"
+  [class.avatar-pequeno]="tamanho() === 'pequeno'"
+  [class.avatar-medio]="tamanho() === 'medio'"
+  [class.avatar-grande]="tamanho() === 'grande'"
+  role="img"
+  [attr.aria-label]="'Avatar de ' + nome()"
+>
+    <span class="avatar-inicial">
+        {{ nome().charAt(0).toUpperCase() }}
+    </span>
+</div>

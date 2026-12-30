@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.cartao {
+  padding: 1.5rem;
+
+  background-color: #ffffff;
+  border: 1px solid #eeedf1;
+  border-radius: 1.25rem;
+
+  box-shadow: 0 2px 8px rgb(41 43 58 / 4%);
+
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+/* Cartão interativo */
+.cartao-interativo {
+  cursor: pointer;
+}
+
+.cartao-interativo:hover {
+  border-color: #e0e5ff;
+  box-shadow: 0 6px 18px rgb(41 43 58 / 8%);
+  transform: translateY(-2px);
+}
