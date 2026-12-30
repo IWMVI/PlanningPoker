@@ -27,6 +27,15 @@
           <span class="codigo-valor">{{ s.codigo }}</span>
         </button>
         <div class="topo-acoes">
+          <button
+            type="button"
+            class="tema-toggle"
+            (click)="temaService.alternar()"
+            [attr.aria-label]="temaService.tema() === 'escuro' ? 'Mudar para modo claro' : 'Mudar para modo escuro'"
+            [attr.title]="temaService.tema() === 'escuro' ? 'Modo claro' : 'Modo escuro'"
+          >
+            <lucide-icon [img]="temaService.tema() === 'escuro' ? Sun : Moon" [size]="18" [strokeWidth]="1.8"></lucide-icon>
+          </button>
           <app-botao variante="texto" (click)="copiarLink()">
             {{ copiado() ? 'Copiado' : 'Copiar link' }}
           </app-botao>

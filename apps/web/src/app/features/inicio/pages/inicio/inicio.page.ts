@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { LucideAngularModule, Spade } from 'lucide-angular';
+import { LucideAngularModule, Spade, Moon, Sun } from 'lucide-angular';
 import { BotaoComponent } from '../../../../shared/components/botao/botao.component';
 import { CartaoComponent } from '../../../../shared/components/cartao/cartao.component';
 import { SalaService } from '../../../../core/services/sala.service';
+import { TemaService } from '../../../../core/services/tema.service';
 
 @Component({
   selector: 'app-inicio-page',
@@ -14,8 +15,11 @@ import { SalaService } from '../../../../core/services/sala.service';
 })
 export class InicioPage {
   readonly Spade = Spade;
+  readonly Moon = Moon;
+  readonly Sun = Sun;
   private readonly router = inject(Router);
   private readonly salaService = inject(SalaService);
+  readonly temaService = inject(TemaService);
 
   readonly nome = signal('');
   readonly nomeSala = signal('');

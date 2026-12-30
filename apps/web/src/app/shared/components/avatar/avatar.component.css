@@ -13,9 +13,10 @@
   overflow: hidden;
 
   border-radius: 50%;
-  background-color: #e0e5ff;
+  background-color: var(--app-surface-soft, #e0e5ff);
+  border: 1px solid var(--app-border-muted, transparent);
 
-  color: #4353c5;
+  color: var(--app-text-muted, #4353c5);
   font-weight: 700;
 
   user-select: none;

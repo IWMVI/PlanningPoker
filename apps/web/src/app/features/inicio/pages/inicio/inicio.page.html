@@ -6,7 +6,18 @@
       </span>
       <span class="marca-nome">Planning Poker</span>
     </div>
-    <span class="marca-tag">rascunho / protótipo</span>
+    <div class="topo-direita">
+      <span class="marca-tag">rascunho / protótipo</span>
+      <button
+        type="button"
+        class="tema-toggle"
+        (click)="temaService.alternar()"
+        [attr.aria-label]="temaService.tema() === 'escuro' ? 'Mudar para modo claro' : 'Mudar para modo escuro'"
+        [attr.title]="temaService.tema() === 'escuro' ? 'Modo claro' : 'Modo escuro'"
+      >
+        <lucide-icon [img]="temaService.tema() === 'escuro' ? Sun : Moon" [size]="18" [strokeWidth]="1.8"></lucide-icon>
+      </button>
+    </div>
   </header>
 
   <main class="inicio-conteudo">
@@ -29,7 +40,7 @@
     <section class="painel" aria-label="Acessar sala">
       <app-cartao>
         <div class="painel-conteudo">
-          <p class="painel-nota">área de teste ↓</p>
+          <p class="painel-nota">área de teste</p>
 
           <div class="abas" role="tablist" aria-label="Modo de acesso">
             <button

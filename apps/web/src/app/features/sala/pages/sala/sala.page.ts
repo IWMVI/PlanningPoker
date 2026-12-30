@@ -1,10 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { LucideAngularModule, Spade, Check, Target, Coffee } from 'lucide-angular';
+import { LucideAngularModule, Spade, Check, Target, Coffee, Moon, Sun } from 'lucide-angular';
 import { BotaoComponent } from '../../../../shared/components/botao/botao.component';
 import { AvatarComponent } from '../../../../shared/components/avatar/avatar.component';
 import { SalaService } from '../../../../core/services/sala.service';
+import { TemaService } from '../../../../core/services/tema.service';
 
 @Component({
   selector: 'app-sala-page',
@@ -17,9 +18,12 @@ export class SalaPage {
   readonly Check = Check;
   readonly Target = Target;
   readonly Coffee = Coffee;
+  readonly Moon = Moon;
+  readonly Sun = Sun;
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   readonly salaService = inject(SalaService);
+  readonly temaService = inject(TemaService);
 
   readonly valores = ['1', '2', '3', '5', '?', 'cafe'];
 
