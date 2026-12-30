@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
-import { BotaoComponent } from './shared/components/botao/botao.component';
-import { AvatarComponent } from './shared/components/avatar/avatar.component';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [BotaoComponent, AvatarComponent],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

@@ -1,0 +1,283 @@
+<div class="sala-pagina">
+  @if (sala(); as s) {
+    <header class="topo">
+      <div class="topo-esquerda">
+        <a class="marca" routerLink="/" aria-label="Voltar ao início">
+          <span class="marca-simbolo" aria-hidden="true">
+            <lucide-icon [img]="Spade" [size]="16" [strokeWidth]="1.8"></lucide-icon>
+          </span>
+          <span class="marca-nome">Planning Poker</span>
+        </a>
+
+        <div class="sala-identificacao">
+          <h1 class="sala-nome">{{ s.nome }}</h1>
+          <p class="sala-meta">
+            <span>rodada {{ s.rodada }}</span>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span class="status" [class.status-revelada]="s.status === 'revelada'">
+              {{ s.status === 'votando' ? 'votando' : 'votos revelados' }}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="topo-direita">
+        <button type="button" class="codigo-bloco" (click)="copiarCodigo()" title="Copiar código">
+          <span class="codigo-rotulo">código</span>
+          <span class="codigo-valor">{{ s.codigo }}</span>
+        </button>
+        <div class="topo-acoes">
+          <app-botao variante="texto" (click)="copiarLink()">
+            {{ copiado() ? 'Copiado' : 'Copiar link' }}
+          </app-botao>
+          <app-botao variante="secundario" (click)="sair()">Sair</app-botao>
+        </div>
+      </div>
+    </header>
+
+    @if (!usuario()) {
+      <main class="entrada-sala">
+        <div class="entrada-card">
+          <p class="entrada-eyebrow">Entrar na sala</p>
+          <h2 class="entrada-titulo">{{ s.nome }}</h2>
+          <p class="entrada-texto">Coloque seu nome para entrar na votação.</p>
+
+          <div class="campo">
+            <label class="rotulo" for="nome-entrada">Seu nome</label>
+            <input
+              id="nome-entrada"
+              class="entrada"
+              type="text"
+              maxlength="24"
+              placeholder="Seu nome"
+              [ngModel]="nomeEntrada()"
+              (ngModelChange)="nomeEntrada.set($event)"
+              (keyup.enter)="entrar()"
+            />
+          </div>
+
+          @if (erroEntrada()) {
+            <p class="erro" role="alert">{{ erroEntrada() }}</p>
+          }
+
+          <app-botao variante="principal" (click)="entrar()">Entrar</app-botao>
+        </div>
+      </main>
+    } @else {
+      <main class="mesa">
+        <section class="mesa-principal">
+          <div class="bloco bloco-votacao">
+            <div class="bloco-cabecalho">
+              <div>
+                <p class="secao-eyebrow">Voto</p>
+                <h2 class="secao-titulo">Escolha uma carta</h2>
+              </div>
+              <p class="mesa-indicador">
+                <span class="indicador-numero">{{ qtdVotos() }}/{{ s.participantes.length }}</span>
+                <span class="indicador-label">votaram</span>
+              </p>
+            </div>
+
+            <div class="cartas" role="radiogroup" aria-label="Valor da estimativa">
+              @for (valor of valores; track valor) {
+                <button
+                  type="button"
+                  class="carta-voto"
+                  [class.carta-voto-selecionada]="usuario()?.voto === valor"
+                  [class.carta-voto-desabilitada]="votosRevelados()"
+                  [disabled]="votosRevelados()"
+                  (click)="votar(valor)"
+                  [attr.aria-pressed]="usuario()?.voto === valor"
+                  [attr.aria-label]="valor === 'cafe' ? 'Votar café' : 'Votar ' + valor"
+                >
+                  <span class="carta-valor">
+                    @if (valor === 'cafe') {
+                      <lucide-icon [img]="Coffee" [size]="30" [strokeWidth]="1.6"></lucide-icon>
+                    } @else {
+                      {{ valor }}
+                    }
+                  </span>
+                </button>
+              }
+            </div>
+
+            <div class="acoes-rodada">
+              <p class="acoes-dica">
+                @if (!votosRevelados()) {
+                  {{ todosVotaram() ? 'Todo mundo votou.' : 'Esperando o pessoal votar.' }}
+                } @else {
+                  Votos revelados.
+                }
+              </p>
+
+              <div class="acoes-principais">
+                @if (!votosRevelados()) {
+                  <app-botao variante="texto" (click)="limparVotos()">Limpar</app-botao>
+                  <app-botao variante="principal" (click)="revelar()" [desabilitado]="qtdVotos() === 0">
+                    Revelar votos
+                  </app-botao>
+                } @else {
+                  <app-botao variante="principal" (click)="novaRodada()">Nova rodada</app-botao>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="bloco bloco-resultado">
+            <div class="bloco-cabecalho bloco-cabecalho--compacto">
+              <div>
+                <p class="secao-eyebrow">Resultado</p>
+                <h3 class="resultado-titulo">
+                  @if (resumo(); as r) {
+                    @if (r.consenso) {
+                      <span class="resultado-titulo-icone">
+                        <lucide-icon [img]="Target" [size]="17" [strokeWidth]="1.8"></lucide-icon>
+                        Consenso
+                      </span>
+                    } @else {
+                      Resumo
+                    }
+                  } @else {
+                    Ainda não revelado
+                  }
+                </h3>
+              </div>
+            </div>
+
+            @if (resumo(); as r) {
+              <div class="resultado-conteudo">
+                <div class="resultado-grade">
+                  <div class="resultado-metrica">
+                    <span class="metrica-label">Média</span>
+                    <span class="metrica-valor">{{ r.media ?? '—' }}</span>
+                  </div>
+                  <div class="resultado-metrica">
+                    <span class="metrica-label">Mais votado</span>
+                    <span class="metrica-valor">
+                      @if (r.distribuicao[0]?.valor === 'cafe') {
+                        <lucide-icon [img]="Coffee" [size]="24" [strokeWidth]="1.7"></lucide-icon>
+                      } @else {
+                        {{ r.distribuicao[0]?.valor ?? '—' }}
+                      }
+                    </span>
+                  </div>
+                  <div class="resultado-metrica">
+                    <span class="metrica-label">Votos</span>
+                    <span class="metrica-valor">{{ qtdVotos() }}</span>
+                  </div>
+                </div>
+
+                @if (r.distribuicao.length > 0) {
+                  <div class="distribuicao">
+                    @for (item of r.distribuicao; track item.valor) {
+                      <div class="distribuicao-item">
+                        <span class="distribuicao-valor">
+                          @if (item.valor === 'cafe') {
+                            <lucide-icon [img]="Coffee" [size]="15" [strokeWidth]="1.7"></lucide-icon>
+                          } @else {
+                            {{ item.valor }}
+                          }
+                        </span>
+                        <div class="distribuicao-barra">
+                          <div
+                            class="distribuicao-preenchimento"
+                            [style.width.%]="(item.qtd / s.participantes.length) * 100"
+                          ></div>
+                        </div>
+                        <span class="distribuicao-qtd">{{ item.qtd }}</span>
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            } @else {
+              <p class="resultado-vazio">Quando revelar, o resumo aparece aqui.</p>
+            }
+          </div>
+        </section>
+
+        <aside class="painel-lateral">
+          <div class="bloco participantes">
+            <div class="participantes-cabecalho">
+              <div>
+                <p class="secao-eyebrow">Participantes</p>
+                <h2 class="participantes-titulo">{{ s.participantes.length }} na sala</h2>
+              </div>
+            </div>
+
+            <ul class="participantes-lista">
+              @for (p of s.participantes; track p.id) {
+                <li class="participante">
+                  <app-avatar [nome]="p.nome" [identificador]="p.avatar" tamanho="medio" />
+                  <div class="participante-info">
+                    <span class="participante-nome">
+                      {{ p.nome }}
+                      @if (p.id === usuario()?.id) {
+                        <span class="voce">(você)</span>
+                      }
+                    </span>
+                    <span class="participante-status">
+                      @if (p.voto === null) {
+                        {{ votosRevelados() ? 'sem voto' : 'ainda não votou' }}
+                      } @else {
+                        {{ votosRevelados() ? 'votou' : 'pronto' }}
+                      }
+                    </span>
+                  </div>
+                  <div class="participante-voto" [class.participante-voto-pronto]="p.voto !== null" [class.participante-voto-revelado]="votosRevelados() && p.voto !== null">
+                    @if (votosRevelados()) {
+                      <span class="voto-valor">
+                        @if (p.voto === 'cafe') {
+                          <lucide-icon [img]="Coffee" [size]="17" [strokeWidth]="1.7"></lucide-icon>
+                        } @else {
+                          {{ p.voto ?? '—' }}
+                        }
+                      </span>
+                    } @else if (p.voto !== null) {
+                      <span class="voto-oculto" aria-label="Votou">
+                        <lucide-icon [img]="Check" [size]="15" [strokeWidth]="2"></lucide-icon>
+                      </span>
+                    } @else {
+                      <span class="voto-pendente" aria-label="Ainda não votou">—</span>
+                    }
+                  </div>
+                </li>
+              }
+            </ul>
+          </div>
+        </aside>
+      </main>
+    }
+  } @else {
+    <main class="entrada-sala">
+      <div class="entrada-card">
+        <p class="entrada-eyebrow">Sala</p>
+        <h2 class="entrada-titulo">Entrar na sala {{ codigoRota() }}</h2>
+        <p class="entrada-texto">Essa sala não está carregada nesta sessão. Informe seu nome para entrar.</p>
+
+        <div class="campo">
+          <label class="rotulo" for="nome-entrada">Seu nome</label>
+          <input
+            id="nome-entrada"
+            class="entrada"
+            type="text"
+            maxlength="24"
+            placeholder="Seu nome"
+            [ngModel]="nomeEntrada()"
+            (ngModelChange)="nomeEntrada.set($event)"
+            (keyup.enter)="entrar()"
+          />
+        </div>
+
+        @if (erroEntrada()) {
+          <p class="erro" role="alert">{{ erroEntrada() }}</p>
+        }
+
+        <div class="acoes-principais">
+          <app-botao variante="principal" (click)="entrar()">Entrar</app-botao>
+          <app-botao variante="secundario" (click)="sair()">Voltar</app-botao>
+        </div>
+      </div>
+    </main>
+  }
+</div>

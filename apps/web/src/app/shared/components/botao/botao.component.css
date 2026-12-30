@@ -9,10 +9,10 @@
   gap: 0.5rem;
 
   min-height: 2.75rem;
-  padding: 0.75rem 1.25rem;
+  padding: 0.7rem 1.1rem;
 
-  border: 1px solid transparent;
-  border-radius: 0.75rem;
+  border: 1px solid #2f2f2d;
+  border-radius: 0.55rem;
 
   font-family: inherit;
   font-size: 0.875rem;
@@ -20,52 +20,49 @@
 
   cursor: pointer;
   transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease,
-    transform 150ms ease,
-    box-shadow 150ms ease;
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
 }
 
-/* Variante principal */
 .botao-principal {
-  color: white;
-  background-color: #6477f5;
+  color: #f8f7f4;
+  background-color: #2f2f2d;
 }
 
 .botao-principal:hover:not(:disabled) {
-  background-color: #5265e5;
-  box-shadow: 0 3px 10px rgb(100 119 245 / 20%);
+  background-color: #444441;
 }
 
-/* Variante secundária */
 .botao-secundario {
-  color: #5265e5;
-  background-color: white;
-  border-color: #e0e5ff;
+  color: #2f2f2d;
+  background-color: #fff;
+  border-color: #cfcfca;
 }
 
 .botao-secundario:hover:not(:disabled) {
-  background-color: #f0f2ff;
+  background-color: #f5f4f1;
+  border-color: #a8a8a2;
 }
 
-/* Variante de texto */
 .botao-texto {
-  color: #6477f5;
+  color: #4a4a47;
   background-color: transparent;
+  border-color: transparent;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
 }
 
 .botao-texto:hover:not(:disabled) {
-  background-color: #f0f2ff;
+  background-color: #efeeea;
+  color: #1f1f1d;
 }
 
-/* Estado desabilitado */
 .botao:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
-/* Indicador de carregamento */
 .indicador-carregamento {
   width: 1rem;
   height: 1rem;

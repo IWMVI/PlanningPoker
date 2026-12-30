@@ -1,0 +1,125 @@
+<div class="inicio">
+  <header class="inicio-topo">
+    <div class="marca">
+      <span class="marca-simbolo" aria-hidden="true">
+        <lucide-icon [img]="Spade" [size]="18" [strokeWidth]="2"></lucide-icon>
+      </span>
+      <span class="marca-nome">Planning Poker</span>
+    </div>
+    <span class="marca-tag">rascunho / protótipo</span>
+  </header>
+
+  <main class="inicio-conteudo">
+    <section class="hero">
+      <p class="hero-eyebrow">[ rascunho ]</p>
+      <h1 class="hero-titulo">
+        Um dia isso aqui
+        <span class="hero-destaque">vai ter algo bonito.</span>
+      </h1>
+      <p class="hero-texto">
+        Por enquanto é só um esboço funcional: dá pra criar uma sala ou entrar com código.
+      </p>
+      <ul class="rascunho-lista">
+        <li>criar sala <span class="ok">(ok)</span></li>
+        <li>entrar com código <span class="ok">(ok)</span></li>
+        <li>layout final <span class="pendente">(depois)</span></li>
+      </ul>
+    </section>
+
+    <section class="painel" aria-label="Acessar sala">
+      <app-cartao>
+        <div class="painel-conteudo">
+          <p class="painel-nota">área de teste ↓</p>
+
+          <div class="abas" role="tablist" aria-label="Modo de acesso">
+            <button
+              type="button"
+              class="aba"
+              [class.aba-ativa]="modo() === 'criar'"
+              role="tab"
+              [attr.aria-selected]="modo() === 'criar'"
+              (click)="selecionarModo('criar')"
+            >
+              Criar sala
+            </button>
+            <button
+              type="button"
+              class="aba"
+              [class.aba-ativa]="modo() === 'entrar'"
+              role="tab"
+              [attr.aria-selected]="modo() === 'entrar'"
+              (click)="selecionarModo('entrar')"
+            >
+              Entrar com código
+            </button>
+          </div>
+
+          <div class="campo">
+            <label class="rotulo" for="nome">Seu nome</label>
+            <input
+              id="nome"
+              class="entrada"
+              type="text"
+              maxlength="24"
+              placeholder="ex.: Ana"
+              [ngModel]="nome()"
+              (ngModelChange)="nome.set($event)"
+              (keyup.enter)="acaoPrincipal()"
+            />
+          </div>
+
+          @if (modo() === 'criar') {
+            <div class="campo">
+              <label class="rotulo" for="nome-sala">Nome da sala <span class="rotulo-opcional">(opcional)</span></label>
+              <input
+                id="nome-sala"
+                class="entrada"
+                type="text"
+                maxlength="40"
+                placeholder="ex.: Sprint 12"
+                [ngModel]="nomeSala()"
+                (ngModelChange)="nomeSala.set($event)"
+                (keyup.enter)="acaoPrincipal()"
+              />
+            </div>
+          } @else {
+            <div class="campo">
+              <label class="rotulo" for="codigo">Código da sala</label>
+              <input
+                id="codigo"
+                class="entrada entrada-codigo"
+                type="text"
+                maxlength="8"
+                placeholder="ABC123"
+                [ngModel]="codigo()"
+                (ngModelChange)="codigo.set($event.toUpperCase())"
+                (keyup.enter)="acaoPrincipal()"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <p class="ajuda">pede o código pra quem criou a sala</p>
+            </div>
+          }
+
+          @if (erro()) {
+            <p class="erro" role="alert">{{ erro() }}</p>
+          }
+
+          <div class="acao">
+            <app-botao variante="principal" (click)="acaoPrincipal()">
+              {{ modo() === 'criar' ? 'Criar sala' : 'Entrar na sala' }}
+            </app-botao>
+          </div>
+
+          <p class="nota">* protótipo local — sem backend ainda.</p>
+        </div>
+      </app-cartao>
+    </section>
+  </main>
+
+  <footer class="inicio-rodape">
+    <span>planning poker</span>
+    <span class="rodape-separador" aria-hidden="true">/</span>
+    <span class="rodape-suave">rascunho v0</span>
+  </footer>
+</div>

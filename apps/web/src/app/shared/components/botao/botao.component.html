@@ -1,12 +1,16 @@
-<button class="botao"
-        [class.botao-principal]="variante() === 'principal'"
-        [class.botao-secundario]="variante() === 'secundario'"
-        [class.botao-texto]="variante()=== 'texto'"
-        [disabled]="desabilitado() || carregando()"
+<button
+  class="botao"
+  [attr.type]="tipo()"
+  [class.botao-principal]="variante() === 'principal'"
+  [class.botao-secundario]="variante() === 'secundario'"
+  [class.botao-texto]="variante() === 'texto'"
+  [disabled]="desabilitado() || carregando()"
 >
   @if (carregando()) {
-    <span class="indicador-carregamento"></span>
+    <span class="indicador-carregamento" aria-hidden="true"></span>
   }
 
-  <ng-content/>
+  <span class="botao-conteudo">
+    <ng-content />
+  </span>
 </button>
