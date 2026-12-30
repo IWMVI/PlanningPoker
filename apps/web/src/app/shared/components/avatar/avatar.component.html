@@ -6,7 +6,11 @@
   role="img"
   [attr.aria-label]="'Avatar de ' + nome()"
 >
-    <span class="avatar-inicial">
-        {{ nome().charAt(0).toUpperCase() }}
+  @if (imagemUrl()) {
+    <img class="avatar-imagem" [src]="imagemUrl()" [alt]="'Avatar de ' + nome()" />
+  } @else {
+    <span class="avatar-inicial" role="img" [attr.aria-label]="'Avatar de' + nome()"> 
+        {{nome().charAt(0).toUpperCase() || '?'}}
     </span>
+  }
 </div>

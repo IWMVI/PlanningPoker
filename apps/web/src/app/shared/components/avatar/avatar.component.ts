@@ -12,4 +12,6 @@ export class AvatarComponent {
   tamanho = input<'pequeno' | 'medio' | 'grande'>('medio');
 
   nome = input<string>('');
+
+  imagemUrl = input<string | null>(null);
 }
