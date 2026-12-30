@@ -1,0 +1,12 @@
+<button class="botao"
+        [class.botao-principal]="variante() === 'principal'"
+        [class.botao-secundario]="variante() === 'secundario'"
+        [class.botao-texto]="variante()=== 'texto'"
+        [disabled]="desabilitado() || carregando()"
+>
+  @if (carregando()) {
+    <span class="indicador-carregamento"></span>
+  }
+
+  <ng-content/>
+</button>

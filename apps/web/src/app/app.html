@@ -1,0 +1,21 @@
+<main class="min-h-screen flex flex-col items-center justify-center gap-6 p-8">
+  <h1 class="text-2xl font-bold">Teste do Botão</h1>
+
+  <div class="flex flex-wrap items-center justify-center gap-4">
+    <app-botao variante="principal">
+      Criar sala
+    </app-botao>
+
+    <app-botao variante="secundario">
+      Cancelar
+    </app-botao>
+
+    <app-botao variante="texto">
+      Saiba mais
+    </app-botao>
+
+    <app-botao [desabilitado]="true">
+      Indisponível
+    </app-botao>
+  </div>
+</main>

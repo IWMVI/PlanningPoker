@@ -1,0 +1,94 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* Cores da marca */
+  --color-marca-50: #f0f2ff;
+  --color-marca-100: #e0e5ff;
+  --color-marca-500: #6477f5;
+  --color-marca-600: #5265e5;
+  --color-marca-700: #4353c5;
+
+  /* Cores de apoio */
+  --color-coral: #ff8b78;
+  --color-menta: #72cbb2;
+  --color-amarelo: #f4c96b;
+  --color-lilas: #a88ae8;
+
+  /* Cores neutras */
+  --color-superficie: #ffffff;
+  --color-fundo: #faf9f7;
+  --color-texto: #292b3a;
+  --color-texto-secundario: #85889a;
+  --color-borda: #eeedf1;
+
+  /* Tipografia */
+  --font-sans: "Inter", sans-serif;
+
+  /* Arredondamentos */
+  --radius-cartao: 1.25rem;
+}
+
+/* ========================================
+   CONFIGURAÇÕES GLOBAIS
+   ======================================== */
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #292b3a;
+  background: #faf9f7;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Padronização de dimensões */
+
+* {
+  box-sizing: border-box;
+}
+
+/* Estrutura da página */
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Elementos de formulário */
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Seleção de texto */
+
+::selection {
+  color: #ffffff;
+  background: #6477f5;
+}
+
+/* Foco acessível */
+
+:focus-visible {
+  outline: 3px solid #6477f5;
+  outline-offset: 3px;
+}
