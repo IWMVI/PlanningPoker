@@ -1,0 +1,13 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  '@parcel/watcher': false
+  '@prisma/engines': true
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false
+  prisma: false
+overrides:
+  '@nestjs/cli>@nestjs/schematics': 12.0.17

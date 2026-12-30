@@ -1,0 +1,19 @@
+{
+  "name": "scrum-poker",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "private": true,
+  "prettier": "prettier@4.0.0",
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "dev:api": "pnpm --filter @scrum-poker/api start:dev",
+    "dev:web": "pnpm --filter @scrum-poker/web start",
+    "build:api": "pnpm --filter @scrum-poker/api build",
+    "build:web": "pnpm --filter @scrum-poker/web build",
+    "test:api": "pnpm --filter @scrum-poker/api test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
